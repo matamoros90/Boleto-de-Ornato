@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comprobante · Boleto de Ornato</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261020c">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=20261020c">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261020c">
+  <link rel="stylesheet" href="css/styles.css?v=20261020c">
+  <link rel="stylesheet" href="css/boleto-form.css?v=20261020c">
+  <link rel="stylesheet" href="css/paginas.css?v=20261020c">
+</head>
+<body>
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript activado para calcular el arbitrio y mostrar tus boletos. Actívalo en tu navegador y vuelve a cargarla.</p>
+  </noscript>
+  <div class="aviso-academico">Proyecto académico, Municipalidad Demo. Sin validez oficial.</div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="index.html">Boleto de Ornato</a>
+      <nav aria-label="Principal"><a href="index.html">Inicio</a> <a href="mis-boletos.html">Mis boletos</a> <a href="verificar.html">Verificar boleto</a></nav>
+    </div>
+  </header>
+  <main class="pagina estrecha ancho-760">
+    <div id="mensaje-form" class="mensaje" role="alert"></div>
+
+    <section id="buscar" class="panel no-imprimir" hidden>
+      <h1>Ver mi comprobante</h1>
+      <form id="form-codigo" novalidate>
+        <div class="campo campo-360">
+          <label for="codigo">Código de verificación</label>
+          <input id="codigo" type="text" maxlength="12" autocomplete="off" aria-describedby="err-codigo" placeholder="7F3A9C2E8B14">
+          <p class="error" id="err-codigo" role="alert"></p>
+        </div>
+        <div class="acciones-fila">
+          <button class="boton" type="submit">Buscar</button>
+        </div>
+      </form>
+    </section>
+
+    <article id="comprobante" class="comprobante" hidden>
+      <p class="leyenda">Documento de prueba académica · Sin validez oficial</p>
+      <p id="anulado" class="anulado-banner" hidden>BOLETO ANULADO</p>
+      <div class="cabecera">
+        <img class="logo-umg" src="img/logo-ornato.svg?v=20261020c" alt="" width="72" height="72">
+        <div class="cabecera-texto">
+          <h1>Boleto de ornato <span id="c-anio"></span></h1>
+          <p>Municipalidad Demo · Universidad Mariano Gálvez de Guatemala, Base de Datos I</p>
+        </div>
+      </div>
+      <dl class="datos">
+        <dt>Código</dt><dd id="c-codigo"></dd>
+        <dt>Contribuyente</dt><dd id="c-nombre"></dd>
+        <dt>CUI</dt><dd id="c-cui"></dd>
+        <dt>NIT</dt><dd id="c-nit"></dd>
+        <dt>Residencia</dt><dd id="c-lugar"></dd>
+        <dt>Rango de ingreso</dt><dd id="c-rango"></dd>
+        <dt>Arbitrio</dt><dd id="c-arbitrio"></dd>
+        <dt>Multa</dt><dd id="c-multa"></dd>
+        <dt>Total</dt><dd id="c-total"></dd>
+        <dt>Fecha de emisión</dt><dd id="c-fecha"></dd>
+        <dt>Pago</dt><dd id="c-pago"></dd>
+      </dl>
+      <p class="total-letras" id="c-letras"></p>
+      <div class="pie-comprobante">
+        <img id="c-qr" class="qr" alt="Código QR para verificar este boleto" width="120" height="120">
+        <p>Verifica este boleto en:<br><a id="c-url" href="verificar.html"></a></p>
+      </div>
+    </article>
+    <p class="no-imprimir separado" id="acciones" hidden>
+      <button class="boton" type="button" id="btn-imprimir">Imprimir o guardar como PDF</button>
+    </p>
+  </main>
+  <footer class="pie"><div class="contenedor">Base de Datos I · Universidad Mariano Gálvez de Guatemala, Campus de Huehuetenango</div></footer>
+  <script src="js/config.js?v=20261020c"></script>
+  <script src="js/ui.js?v=20261020c"></script>
+  <script src="js/api.js?v=20261020c"></script>
+  <script src="js/comprobante.js?v=20261020c"></script>
+</body>
+</html>

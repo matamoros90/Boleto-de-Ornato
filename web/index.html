@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boleto de Ornato en línea</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261020c">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=20261020c">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261020c">
+  <link rel="stylesheet" href="css/styles.css?v=20261020c">
+</head>
+<body>
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript activado para calcular el arbitrio y mostrar tus boletos. Actívalo en tu navegador y vuelve a cargarla.</p>
+  </noscript>
+  <div class="aviso-academico">Proyecto académico, Municipalidad Demo. Sin validez oficial.</div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="index.html">Boleto de Ornato</a>
+      <nav aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="verificar.html">Verificar boleto</a>
+        <a href="login.html">Iniciar sesión</a>
+        <a href="registro.html">Crear cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titulo">
+      <div class="contenedor hero-rejilla">
+        <div>
+          <h1 id="titulo">Paga tu boleto de ornato sin hacer fila</h1>
+          <p>Calcula lo que te toca según tu ingreso, paga con tarjeta y descarga tu comprobante con código QR. Toma unos minutos.</p>
+          <p class="acciones-fila">
+            <a class="boton" href="registro.html">Crear cuenta</a>
+            <a class="boton secundario" href="login.html">Iniciar sesión</a>
+          </p>
+          <p class="hero-nota"><a href="verificar.html">¿Quieres comprobar un boleto? Verifícalo con su código.</a></p>
+        </div>
+
+        <!-- Ejemplo de lo que recibe la persona al terminar. -->
+        <figure class="boleto-ejemplo" aria-labelledby="pie-ejemplo">
+          <div class="boleto-cab">
+            <strong>Boleto de ornato</strong>
+            <span>2026</span>
+          </div>
+          <dl>
+            <dt>Contribuyente</dt><dd>ANA MARÍA PÉREZ LÓPEZ</dd>
+            <dt>CUI</dt><dd class="cui-enmascarado">•••••••••&nbsp;0115</dd>
+            <dt>Residencia</dt><dd>Huehuetenango, Huehuetenango</dd>
+          </dl>
+          <div class="boleto-total">
+            <span>Total pagado</span>
+            <strong>Q75.00</strong>
+          </div>
+          <figcaption id="pie-ejemplo">Ejemplo. Tu comprobante lleva código QR para verificarlo.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="contenedor seccion-tarifas" aria-labelledby="tarifas">
+      <h2 id="tarifas">¿Cuánto se paga?</h2>
+      <p>El monto depende de tu ingreso mensual. El pago se hace en enero y febrero; después se cobra el doble.</p>
+      <table class="tarifas">
+        <caption>Tarifa del arbitrio de ornato (Decreto 121-96)</caption>
+        <thead><tr><th scope="col">Ingreso mensual</th><th scope="col">Arbitrio</th><th scope="col">Con multa</th></tr></thead>
+        <tbody>
+          <tr><td>Q300.01 a Q500.00</td><td>Q4.00</td><td>Q8.00</td></tr>
+          <tr><td>Q500.01 a Q1,000.00</td><td>Q10.00</td><td>Q20.00</td></tr>
+          <tr><td>Q1,000.01 a Q3,000.00</td><td>Q15.00</td><td>Q30.00</td></tr>
+          <tr><td>Q3,000.01 a Q6,000.00</td><td>Q50.00</td><td>Q100.00</td></tr>
+          <tr><td>Q6,000.01 a Q9,000.00</td><td>Q75.00</td><td>Q150.00</td></tr>
+          <tr><td>Q9,000.01 a Q12,000.00</td><td>Q100.00</td><td>Q200.00</td></tr>
+          <tr><td>Más de Q12,000.00</td><td>Q150.00</td><td>Q300.00</td></tr>
+        </tbody>
+      </table>
+      <p class="nota-tarifa">Quien gane Q300.00 o menos al mes no paga arbitrio. Tampoco pagan las personas mayores de 65 años.</p>
+    </section>
+  </main>
+
+  <footer class="pie"><div class="contenedor">Base de Datos I · Universidad Mariano Gálvez de Guatemala, Campus de Huehuetenango</div></footer>
+</body>
+</html>

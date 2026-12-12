@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta · Boleto de Ornato</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261020c">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=20261020c">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261020c">
+  <link rel="stylesheet" href="css/styles.css?v=20261020c">
+  <link rel="stylesheet" href="css/registro.css?v=20261020c">
+</head>
+<body>
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript activado para calcular el arbitrio y mostrar tus boletos. Actívalo en tu navegador y vuelve a cargarla.</p>
+  </noscript>
+  <div class="aviso-academico">Proyecto académico, Municipalidad Demo. Sin validez oficial.</div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="index.html">Boleto de Ornato</a>
+      <nav aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="login.html">Iniciar sesión</a>
+        <a href="registro.html" aria-current="page">Crear cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor registro">
+    <section class="panel" aria-labelledby="titulo">
+      <h1 id="titulo">Crea tu cuenta</h1>
+      <p>Guardamos tus datos una sola vez y los completamos cada año cuando emitas tu boleto de ornato.</p>
+
+      <div id="mensaje-form" class="mensaje" role="alert"></div>
+
+      <div id="exito" class="mensaje exito" tabindex="-1" hidden>
+        <h2>Tu cuenta está lista</h2>
+        <p>Ya puedes iniciar sesión y emitir tu boleto de ornato.</p>
+        <a class="boton" href="login.html">Iniciar sesión</a>
+      </div>
+
+      <form id="form-registro" novalidate autocomplete="on">
+        <fieldset>
+          <legend>Datos de acceso</legend>
+          <div class="rejilla">
+            <div class="campo ancho">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="err-correo" required>
+              <p class="error" id="err-correo" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="password">Contraseña</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="ayuda-password err-password" required>
+              <p class="ayuda" id="ayuda-password">Mínimo 8 caracteres, con letras y números.</p>
+              <p class="error" id="err-password" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="password2">Repite la contraseña</label>
+              <input id="password2" name="password2" type="password" autocomplete="new-password" aria-describedby="err-password2" required>
+              <p class="error" id="err-password2" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tus datos personales</legend>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="nombres">Nombres</label>
+              <input id="nombres" name="nombres" type="text" autocomplete="given-name" maxlength="60" aria-describedby="err-nombres" required>
+              <p class="error" id="err-nombres" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="apellidos">Apellidos</label>
+              <input id="apellidos" name="apellidos" type="text" autocomplete="family-name" maxlength="60" aria-describedby="err-apellidos" required>
+              <p class="error" id="err-apellidos" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="cui">CUI (número de DPI)</label>
+              <input id="cui" name="cui" type="text" inputmode="numeric" maxlength="13" autocomplete="off" aria-describedby="ayuda-cui err-cui" required>
+              <p class="ayuda" id="ayuda-cui">13 dígitos, sin espacios.</p>
+              <p class="error" id="err-cui" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="nacimiento">Fecha de nacimiento</label>
+              <input id="nacimiento" name="nacimiento" type="date" autocomplete="bday" aria-describedby="err-nacimiento" required>
+              <p class="error" id="err-nacimiento" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="nit">NIT (opcional)</label>
+              <input id="nit" name="nit" type="text" maxlength="14" autocomplete="off" aria-describedby="ayuda-nit err-nit">
+              <p class="ayuda" id="ayuda-nit">Si lo dejas vacío, se usa CF.</p>
+              <p class="error" id="err-nit" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono (opcional)</label>
+              <input id="telefono" name="telefono" type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-national" aria-describedby="err-telefono">
+              <p class="error" id="err-telefono" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Dónde vives</legend>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="departamento">Departamento</label>
+              <select id="departamento" name="departamento" aria-describedby="err-departamento" required>
+                <option value="">Selecciona un departamento</option>
+              </select>
+              <p class="error" id="err-departamento" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="municipio">Municipio</label>
+              <select id="municipio" name="municipio" aria-describedby="err-municipio" disabled required>
+                <option value="">Primero elige un departamento</option>
+              </select>
+              <p class="error" id="err-municipio" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="acciones">
+          <button class="boton" id="btn-crear" type="submit">Crear cuenta</button>
+          <span>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></span>
+        </div>
+      </form>
+    </section>
+
+    <aside class="boleto" aria-label="Vista previa de tu boleto">
+      <div class="boleto-cab">
+        <strong>Boleto de ornato</strong>
+        <span>Ejercicio <span id="pv-anio"></span></span>
+      </div>
+      <dl>
+        <div><dt>Contribuyente</dt><dd id="pv-nombre" class="vacio"></dd></div>
+        <div><dt>CUI</dt><dd id="pv-cui" class="cui-enmascarado vacio"></dd></div>
+        <div><dt>NIT</dt><dd id="pv-nit">CF</dd></div>
+        <div><dt>Residencia</dt><dd id="pv-lugar" class="vacio"></dd></div>
+      </dl>
+      <p class="boleto-pie">Así se verán tus datos en el boleto. El CUI siempre se muestra con solo sus últimos cuatro dígitos.</p>
+    </aside>
+  </main>
+
+  <footer class="pie"><div class="contenedor">Base de Datos I · Universidad Mariano Gálvez de Guatemala, Campus de Huehuetenango</div></footer>
+
+  <script src="js/config.js?v=20261020c"></script>
+  <script src="js/catalogos.js?v=20261020c"></script>
+  <script src="js/ui.js?v=20261020c"></script>
+  <script src="js/validaciones.js?v=20261020c"></script>
+  <script src="js/api.js?v=20261020c"></script>
+  <script src="js/registro.js?v=20261020c"></script>
+</body>
+</html>

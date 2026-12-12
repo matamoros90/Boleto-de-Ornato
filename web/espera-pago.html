@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirmando pago · Boleto de Ornato</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261020c">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=20261020c">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261020c">
+  <link rel="stylesheet" href="css/styles.css?v=20261020c">
+  <link rel="stylesheet" href="css/boleto-form.css?v=20261020c">
+  <link rel="stylesheet" href="css/paginas.css?v=20261020c">
+</head>
+<body>
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript activado para calcular el arbitrio y mostrar tus boletos. Actívalo en tu navegador y vuelve a cargarla.</p>
+  </noscript>
+  <div class="aviso-academico">Proyecto académico, Municipalidad Demo. Sin validez oficial.</div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="index.html">Boleto de Ornato</a>
+      <nav aria-label="Principal"><a href="mis-boletos.html">Mis boletos</a></nav>
+    </div>
+  </header>
+  <main class="pagina estrecha">
+    <ol class="pasos" aria-label="Pasos">
+      <li>1. Tu ingreso</li><li>2. Revisa y paga</li><li aria-current="step">3. Confirmación</li>
+    </ol>
+    <section class="panel" aria-live="polite">
+      <div id="espera">
+        <div class="girando" aria-hidden="true"></div>
+        <h1>Estamos confirmando tu pago</h1>
+        <p>Esto toma unos segundos. No cierres esta página.</p>
+      </div>
+      <div id="aprobado" hidden>
+        <h1>Tu boleto fue emitido</h1>
+        <p>Tu código de verificación es <strong id="codigo"></strong>. Guárdalo: sirve para ver o reimprimir tu comprobante.</p>
+        <div class="acciones-fila">
+          <a class="boton" id="ver-comprobante" href="comprobante.html">Ver mi comprobante</a>
+          <a class="boton secundario" id="ir-boletos" href="mis-boletos.html">Ir a Mis boletos</a>
+        </div>
+      </div>
+      <div id="rechazado" hidden>
+        <h1>No se pudo completar el pago</h1>
+        <p>La pasarela rechazó la tarjeta. No se hizo ningún cobro. Puedes intentarlo de nuevo.</p>
+        <a class="boton" id="reintentar" href="formulario-boleto.html">Intentar de nuevo</a>
+      </div>
+      <div id="tardanza" hidden>
+        <h1>Tu pago sigue en revisión</h1>
+        <p>Todavía no recibimos la confirmación. Revisa Mis boletos en unos minutos; si el pago se aprobó, tu boleto aparecerá ahí.</p>
+        <a class="boton" href="index.html">Ir al inicio</a>
+      </div>
+    </section>
+  </main>
+  <footer class="pie"><div class="contenedor">Base de Datos I · Universidad Mariano Gálvez de Guatemala, Campus de Huehuetenango</div></footer>
+  <script src="js/config.js?v=20261020c"></script>
+  <script src="js/ui.js?v=20261020c"></script>
+  <script src="js/api.js?v=20261020c"></script>
+  <script src="js/espera-pago.js?v=20261020c"></script>
+</body>
+</html>

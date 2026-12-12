@@ -1,0 +1,46 @@
+/* =====================================================================
+   Registro: formulario a la izquierda, boleto que se llena a la derecha
+   ===================================================================== */
+.registro {
+  display: grid; grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 2.5rem; padding-block: 2.5rem; align-items: start;
+}
+
+/* La vista previa es el boleto de verdad en pequeno: lleva la misma
+   banda tejida que el comprobante y las muescas del boleto de papel. */
+.boleto {
+  position: sticky; top: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--anil-800);
+  border-radius: var(--radio);
+  padding: 1.6rem 1.4rem 1.2rem;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+.boleto::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
+  background: var(--tejido) repeat-x;
+}
+.boleto-cab {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: .75rem; padding-bottom: 1rem; margin-bottom: 1.1rem;
+  border-bottom: 2px solid var(--ambar);
+}
+.boleto-cab strong { font-stretch: 118%; font-weight: 700; font-size: 1.15rem; color: var(--anil-950); }
+.boleto-cab span { font-size: .85rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.boleto dl { margin: 0; display: grid; gap: .85rem; }
+.boleto dt { font-size: .78rem; color: var(--tinta-suave); }
+.boleto dd { margin: 0; font-weight: 600; min-height: 1.5em; overflow-wrap: anywhere; }
+.boleto dd.vacio { color: #9aa5bd; font-weight: 400; }
+.boleto .cui-enmascarado { font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.boleto-pie {
+  margin: 1.6rem 0 0; padding-top: .9rem; font-size: .78rem;
+  color: var(--tinta-suave); border-top: 2px dashed var(--linea);
+}
+
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
+
+@media (max-width: 980px) {
+  .registro { grid-template-columns: 1fr; gap: 1.75rem; }
+  .boleto { position: static; max-width: 400px; }
+}

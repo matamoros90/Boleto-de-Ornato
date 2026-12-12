@@ -1,0 +1,148 @@
+/* =====================================================================
+   Listados, comprobante, verificacion, panel y pasarela de prueba
+   ===================================================================== */
+.pagina { width: min(1000px, 100% - 2.5rem); margin-inline: auto; padding-block: 2.5rem; }
+.pagina.estrecha { width: min(580px, 100% - 2.5rem); }
+.pagina.ancha { width: min(1200px, 100% - 2.5rem); }
+
+/* ---------- Mis boletos: datos a la izquierda, boletos a la derecha ---------- */
+.mis-datos-rejilla {
+  display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: 1.5rem; align-items: start;
+}
+.perfil .datos { gap: .55rem 1.1rem; margin-bottom: 1.25rem; font-size: .95rem; }
+.perfil h3 {
+  font-size: 1.05rem; margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--linea);
+}
+.perfil textarea { resize: vertical; min-height: 4.25rem; }
+.perfil .mensaje { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .mis-datos-rejilla { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Tablas de datos ---------- */
+.tabla-wrap {
+  overflow-x: auto; background: #fff; border: 1px solid var(--linea);
+  border-radius: var(--radio); box-shadow: var(--sombra);
+}
+table.datos-tabla { border-collapse: collapse; width: 100%; }
+.datos-tabla th, .datos-tabla td {
+  text-align: left; padding: .75rem 1rem; border-bottom: 1px solid var(--anil-050); vertical-align: middle;
+}
+.datos-tabla tbody tr:last-child td { border-bottom: 0; }
+.datos-tabla thead th {
+  background: var(--anil-950); color: #fff; white-space: nowrap;
+  font-stretch: 112%; font-weight: 600; font-size: .95rem;
+}
+.datos-tabla td.num, .datos-tabla th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.datos-tabla tbody tr:hover td { background: var(--anil-050); }
+
+.etiqueta {
+  display: inline-block; padding: .15rem .65rem; border-radius: 999px;
+  font-size: .85rem; font-weight: 600; white-space: nowrap;
+}
+.etiqueta.vigente { background: var(--jade-050); color: #0b4e3f; }
+.etiqueta.anulado { background: var(--grana-050); color: #7e2031; }
+
+.fila-acciones { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: 1.25rem; }
+
+/* ---------- Panel del administrador ---------- */
+.tabs { display: flex; gap: .25rem; border-bottom: 2px solid var(--linea); margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tabs button {
+  font: inherit; background: none; border: 0; padding: .65rem 1.1rem; cursor: pointer;
+  color: var(--tinta-suave); border-bottom: 3px solid transparent; margin-bottom: -2px;
+}
+.tabs button:hover { color: var(--anil-800); }
+.tabs button[aria-selected="true"] { color: var(--anil-950); border-bottom-color: var(--ambar); font-weight: 650; }
+
+.resumen-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.cifra {
+  background: #fff; border: 1px solid var(--linea); border-radius: var(--radio);
+  padding: 1.1rem 1.25rem; color: var(--tinta-suave); font-size: .9rem;
+}
+.cifra strong {
+  display: block; font-stretch: 118%; font-weight: 700; font-size: 2rem;
+  color: var(--anil-950); font-variant-numeric: tabular-nums; line-height: 1.1; margin-bottom: .15rem;
+}
+.barra-mes { background: var(--ambar); height: .7rem; border-radius: 2px; min-width: 2px; }
+
+dialog {
+  border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.75rem;
+  width: min(480px, 92vw); box-shadow: 0 24px 60px -20px rgba(14, 27, 51, .45);
+}
+dialog::backdrop { background: rgba(14, 27, 51, .55); }
+
+/* ---------- Verificacion publica ---------- */
+.resultado { border-left: 6px solid var(--jade); }
+.resultado.anulado { border-left-color: var(--grana); }
+.resultado.no-encontrado { border-left-color: var(--ambar-texto); }
+
+/* ---------- Pasarela de prueba ---------- */
+.banner-simulacion {
+  background: #fff6e0; border: 1px solid #e3c87c; border-left: 4px solid var(--ambar);
+  color: #6b4e00; padding: .85rem 1.1rem; border-radius: var(--radio-chico);
+  margin-bottom: 1.5rem; font-size: .95rem;
+}
+.tarjetas-prueba { font-size: .9rem; color: var(--tinta-suave); }
+
+/* ---------- Comprobante ---------- */
+.comprobante {
+  position: relative; background: #fff; border: 1px solid var(--anil-800);
+  border-radius: var(--radio); padding: 2.25rem; overflow: hidden; box-shadow: var(--sombra);
+}
+/* La banda tejida marca los dos bordes del documento */
+.comprobante::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
+  background: var(--tejido) repeat-x;
+}
+.comprobante::before {
+  content: "PRUEBA ACADÉMICA"; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(2.5rem, 9vw, 5rem); font-stretch: 118%; font-weight: 700;
+  color: rgba(28, 53, 97, .06); transform: rotate(-28deg); pointer-events: none; white-space: nowrap;
+}
+.comprobante > * { position: relative; }
+.comprobante .leyenda {
+  text-align: center; font-weight: 600; font-size: .9rem;
+  border: 1px solid var(--grana); color: var(--grana);
+  border-radius: var(--radio-chico); padding: .4rem; margin: .5rem 0 1.5rem;
+}
+.comprobante .anulado-banner {
+  background: var(--grana); color: #fff; text-align: center; padding: .5rem;
+  border-radius: var(--radio-chico); margin-bottom: 1rem; font-weight: 700; font-stretch: 112%;
+}
+.comprobante .cabecera {
+  display: flex; align-items: center; gap: 1rem; text-align: left;
+  padding-bottom: 1.25rem; border-bottom: 1px solid var(--linea); margin-bottom: 1.5rem;
+}
+.comprobante .logo-umg { flex: none; }
+.comprobante .cabecera-texto { min-width: 0; }
+.comprobante .cabecera h1 { margin: 0; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 1.9rem); }
+.comprobante .cabecera p { margin: .15rem 0 0; font-size: .9rem; color: var(--tinta-suave); max-width: none; }
+
+/* Los datos del boleto: etiqueta fina, dato en negrita */
+.comprobante .datos { display: grid; grid-template-columns: max-content 1fr; gap: .55rem 1.75rem; margin: 0; }
+.comprobante .datos dt { color: var(--tinta-suave); font-size: .95rem; }
+.comprobante .datos dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.comprobante .total-letras {
+  font-weight: 650; margin: 1.25rem 0 0; padding-top: 1rem;
+  border-top: 2px solid var(--ambar); font-stretch: 108%;
+}
+.pie-comprobante { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.pie-comprobante p { margin: 0; font-size: .9rem; color: var(--tinta-suave); }
+.pie-comprobante .qr { flex: none; border: 1px solid var(--linea); border-radius: 6px; background: #fff; padding: 4px; }
+
+@media print {
+  .barra, .aviso-academico, .aviso-sin-js, .pie, .no-imprimir { display: none !important; }
+  body { background: #fff; font-size: 11pt; }
+  .pagina { padding: 0; width: 100%; }
+  .comprobante { border: 1px solid #000; box-shadow: none; border-radius: 0; }
+  .comprobante::before { color: rgba(0, 0, 0, .06); }
+}
+
+@media (max-width: 560px) {
+  .comprobante { padding: 1.5rem 1.1rem; }
+  .comprobante .datos { grid-template-columns: 1fr; gap: .15rem; }
+  .comprobante .datos dd { margin-bottom: .6rem; }
+  .comprobante .cabecera { flex-direction: column; text-align: center; }
+}

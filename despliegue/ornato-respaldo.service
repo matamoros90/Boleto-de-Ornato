@@ -1,0 +1,9 @@
+[Unit]
+Description=Respaldo diario de la base del Boleto de Ornato
+After=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ornato-respaldo.sh
+Nice=10
+IOSchedulingClass=idle

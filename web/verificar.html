@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verificar boleto · Boleto de Ornato</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261020c">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=20261020c">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261020c">
+  <link rel="stylesheet" href="css/styles.css?v=20261020c">
+  <link rel="stylesheet" href="css/boleto-form.css?v=20261020c">
+  <link rel="stylesheet" href="css/paginas.css?v=20261020c">
+</head>
+<body>
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript activado para calcular el arbitrio y mostrar tus boletos. Actívalo en tu navegador y vuelve a cargarla.</p>
+  </noscript>
+  <div class="aviso-academico">Proyecto académico, Municipalidad Demo. Sin validez oficial.</div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="index.html">Boleto de Ornato</a>
+      <nav aria-label="Principal"><a href="index.html">Inicio</a> <a href="verificar.html">Verificar boleto</a> <a href="login.html">Iniciar sesión</a> <a href="registro.html">Crear cuenta</a></nav>
+    </div>
+  </header>
+  <main class="pagina estrecha">
+    <h1>Verificar un boleto</h1>
+    <p>Escribe el código del boleto o escanea su código QR. Por privacidad solo mostramos datos parciales.</p>
+    <form id="form-codigo" novalidate class="panel">
+      <div class="campo">
+        <label for="codigo">Código de verificación</label>
+        <input id="codigo" type="text" maxlength="12" autocomplete="off" placeholder="7F3A9C2E8B14" aria-describedby="err-codigo">
+        <p class="error" id="err-codigo" role="alert"></p>
+      </div>
+      <div class="acciones-fila">
+        <button class="boton" type="submit" id="btn">Verificar</button>
+      </div>
+    </form>
+
+    <section id="resultado" class="panel resultado" hidden aria-live="polite">
+      <h2 id="r-titulo"></h2>
+      <dl class="datos" id="r-datos">
+        <dt>Titular</dt><dd id="r-titular"></dd>
+        <dt>CUI</dt><dd id="r-cui"></dd>
+        <dt>Ejercicio</dt><dd id="r-anio"></dd>
+        <dt>Municipio</dt><dd id="r-muni"></dd>
+        <dt>Total</dt><dd id="r-total"></dd>
+        <dt>Emitido el</dt><dd id="r-fecha"></dd>
+      </dl>
+      <p id="r-texto"></p>
+    </section>
+  </main>
+  <footer class="pie"><div class="contenedor">Base de Datos I · Universidad Mariano Gálvez de Guatemala, Campus de Huehuetenango</div></footer>
+  <script src="js/config.js?v=20261020c"></script>
+  <script src="js/ui.js?v=20261020c"></script>
+  <script src="js/api.js?v=20261020c"></script>
+  <script src="js/verificar.js?v=20261020c"></script>
+</body>
+</html>

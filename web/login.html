@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · Boleto de Ornato</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261020c">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=20261020c">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261020c">
+  <link rel="stylesheet" href="css/styles.css?v=20261020c">
+</head>
+<body>
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript activado para calcular el arbitrio y mostrar tus boletos. Actívalo en tu navegador y vuelve a cargarla.</p>
+  </noscript>
+  <div class="aviso-academico">Proyecto académico, Municipalidad Demo. Sin validez oficial.</div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="index.html">Boleto de Ornato</a>
+      <nav aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="login.html" aria-current="page">Iniciar sesión</a>
+        <a href="registro.html">Crear cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="acceso">
+    <section class="panel tarjeta-acceso" aria-labelledby="titulo">
+      <h1 id="titulo">Iniciar sesión</h1>
+      <div id="mensaje-form" class="mensaje" role="alert"></div>
+      <form id="form-login" class="form-pila" novalidate>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" type="email" autocomplete="email" aria-describedby="err-correo" required>
+          <p class="error" id="err-correo" role="alert"></p>
+        </div>
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" autocomplete="current-password" aria-describedby="err-password" required>
+          <p class="error" id="err-password" role="alert"></p>
+        </div>
+        <div class="acciones-fila">
+          <button class="boton bloque" id="btn-entrar" type="submit">Iniciar sesión</button>
+        </div>
+        <p class="pie-form">¿No tienes cuenta? <a href="registro.html">Créala aquí</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie"><div class="contenedor">Base de Datos I · Universidad Mariano Gálvez de Guatemala, Campus de Huehuetenango</div></footer>
+
+  <script src="js/config.js?v=20261020c"></script>
+  <script src="js/ui.js?v=20261020c"></script>
+  <script src="js/validaciones.js?v=20261020c"></script>
+  <script src="js/api.js?v=20261020c"></script>
+  <script src="js/login.js?v=20261020c"></script>
+</body>
+</html>

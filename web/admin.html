@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel administrativo · Boleto de Ornato</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261020c">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=20261020c">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261020c">
+  <link rel="stylesheet" href="css/styles.css?v=20261020c">
+  <link rel="stylesheet" href="css/boleto-form.css?v=20261020c">
+  <link rel="stylesheet" href="css/paginas.css?v=20261020c">
+</head>
+<body>
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript activado para calcular el arbitrio y mostrar tus boletos. Actívalo en tu navegador y vuelve a cargarla.</p>
+  </noscript>
+  <div class="aviso-academico">Proyecto académico, Municipalidad Demo. Sin validez oficial.</div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="index.html">Boleto de Ornato</a>
+      <nav aria-label="Principal"><a href="admin.html" aria-current="page">Panel</a> <a href="login.html" id="salir">Cerrar sesión</a></nav>
+    </div>
+  </header>
+  <main class="pagina">
+    <h1>Panel administrativo</h1>
+    <div id="mensaje-form" class="mensaje" role="alert"></div>
+    <div id="sin-permiso" class="panel" hidden>
+      <h2>No tienes permiso para ver esta página</h2>
+      <p>Esta sección es solo para administradores.</p>
+      <a class="boton" href="mis-boletos.html">Ir a Mis boletos</a>
+    </div>
+
+    <div id="contenido" hidden>
+      <div class="tabs" role="tablist" aria-label="Secciones">
+        <button role="tab" id="tab-boletos" aria-selected="true" aria-controls="p-boletos">Boletos</button>
+        <button role="tab" id="tab-reporte" aria-selected="false" aria-controls="p-reporte">Recaudación</button>
+        <button role="tab" id="tab-bitacora" aria-selected="false" aria-controls="p-bitacora">Bitácora</button>
+      </div>
+
+      <section id="p-boletos" role="tabpanel" aria-labelledby="tab-boletos">
+        <form id="form-buscar" class="fila-acciones" novalidate>
+          <div class="campo campo-260">
+            <label for="q">Buscar por código, nombre o últimos 4 del CUI</label>
+            <input id="q" type="search" autocomplete="off">
+          </div>
+          <button class="boton" type="submit">Buscar</button>
+        </form>
+        <div class="tabla-wrap">
+          <table class="datos-tabla">
+            <thead><tr><th>Código</th><th>Año</th><th>Contribuyente</th><th>CUI</th><th class="num">Total</th><th>Estado</th><th>Acción</th></tr></thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+        <p id="sin-resultados" hidden>No hay boletos que coincidan con la búsqueda.</p>
+      </section>
+
+      <section id="p-reporte" role="tabpanel" aria-labelledby="tab-reporte" hidden>
+        <div class="fila-acciones">
+          <div class="campo">
+            <label for="anio-rep">Ejercicio fiscal</label>
+            <select id="anio-rep"></select>
+          </div>
+        </div>
+        <div class="resumen-cifras">
+          <div class="cifra"><span>Boletos vigentes</span><strong id="rep-emitidos">0</strong></div>
+          <div class="cifra"><span>Anulados</span><strong id="rep-anulados">0</strong></div>
+          <div class="cifra"><span>Total recaudado</span><strong id="rep-total">Q0.00</strong></div>
+        </div>
+        <div class="tabla-wrap">
+          <table class="datos-tabla">
+            <thead><tr><th>Mes</th><th class="num">Boletos</th><th class="num">Recaudado</th><th class="col-proporcion">Proporción</th></tr></thead>
+            <tbody id="filas-rep"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="p-bitacora" role="tabpanel" aria-labelledby="tab-bitacora" hidden>
+        <p>Registro de auditoría. Solo se puede consultar: no se modifica ni se elimina.</p>
+        <div class="tabla-wrap">
+          <table class="datos-tabla">
+            <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead>
+            <tbody id="filas-bit"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <dialog id="dlg" aria-labelledby="dlg-t">
+      <form id="form-anular" novalidate>
+        <h2 id="dlg-t">Anular boleto</h2>
+        <p id="dlg-texto"></p>
+        <div class="campo">
+          <label for="motivo">Motivo de la anulación</label>
+          <textarea id="motivo" rows="3" maxlength="200" aria-describedby="err-motivo"></textarea>
+          <p class="error" id="err-motivo" role="alert"></p>
+        </div>
+        <div class="acciones-fila">
+          <button class="boton secundario" type="button" id="dlg-cancelar">Cancelar</button>
+          <button class="boton peligro" type="submit" id="dlg-ok">Anular boleto</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <footer class="pie"><div class="contenedor">Base de Datos I · Universidad Mariano Gálvez de Guatemala, Campus de Huehuetenango</div></footer>
+  <script src="js/config.js?v=20261020c"></script>
+  <script src="js/ui.js?v=20261020c"></script>
+  <script src="js/api.js?v=20261020c"></script>
+  <script src="js/admin.js?v=20261020c"></script>
+</body>
+</html>

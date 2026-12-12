@@ -1,0 +1,51 @@
+# Configuracion del servidor. Los datos sensibles NO se escriben aqui:
+# llegan como variables de entorno desde /etc/ornato/ornato.env.
+server:
+  port: 8080
+  address: 127.0.0.1          # solo Nginx entra; el puerto no sale a internet
+  servlet:
+    session:
+      # La sesion no se cierra sola a los 30 minutos: dura hasta que el usuario
+      # cierre sesion o pasen estos dias sin usar el sitio.
+      timeout: ${ORNATO_SESION_DIAS:90}d
+      cookie:
+        http-only: true
+        max-age: ${ORNATO_SESION_DIAS:90}d
+        secure: ${ORNATO_COOKIE_SEGURA:true}
+  error:
+    include-message: never
+    include-stacktrace: never
+  forward-headers-strategy: native
+
+spring:
+  application:
+    name: ornato
+  datasource:
+    url: ${ORNATO_BD_URL:jdbc:postgresql://localhost:5432/ornato_db}
+    username: ${ORNATO_BD_USUARIO:app_ornato}
+    password: ${ORNATO_BD_CLAVE}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      # El search_path se fija tambien en la base con ALTER ROLE app_ornato.
+      connection-init-sql: SET search_path = ornato, public
+  jackson:
+    default-property-inclusion: always
+
+ornato:
+  # Clave con la que se cifra el DPI. Si cambia, los DPI ya guardados no se
+  # pueden descifrar: guardela igual que la contrasena de la base.
+  clave-cifrado: ${ORNATO_CLAVE_CIFRADO}
+  # Secreto compartido con Recurrente para verificar la firma del webhook.
+  webhook-secreto: ${ORNATO_WEBHOOK_SECRETO:}
+  # true habilita /api/pagos/prueba con las tarjetas 4242... y 4000...
+  # En el servidor publico debe ir en false.
+  modo-prueba: ${ORNATO_MODO_PRUEBA:false}
+  cookie-segura: ${ORNATO_COOKIE_SEGURA:true}
+  sesion-dias: ${ORNATO_SESION_DIAS:90}
+  url-publica: ${ORNATO_URL_PUBLICA:https://ornato.ejemplo.gt}
+
+logging:
+  level:
+    root: INFO
+    gt.edu.umg.ornato: INFO

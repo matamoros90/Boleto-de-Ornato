@@ -1,0 +1,11 @@
+[Unit]
+Description=Respaldo diario de Ornato a las 2:00
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+# Si la maquina estaba apagada a esa hora, corre al encender.
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

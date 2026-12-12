@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emitir boleto · Boleto de Ornato</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261020c">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=20261020c">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261020c">
+  <link rel="stylesheet" href="css/styles.css?v=20261020c">
+  <link rel="stylesheet" href="css/boleto-form.css?v=20261020c">
+</head>
+<body>
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript activado para calcular el arbitrio y mostrar tus boletos. Actívalo en tu navegador y vuelve a cargarla.</p>
+  </noscript>
+  <div class="aviso-academico">Proyecto académico, Municipalidad Demo. Sin validez oficial.</div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="mis-boletos.html">Boleto de Ornato</a>
+      <nav aria-label="Principal">
+        <a href="mis-boletos.html">Mis boletos</a>
+        <a href="login.html" id="salir">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-boleto">
+    <h1>Emitir boleto de ornato <span id="anio"></span></h1>
+    <ol class="pasos" aria-label="Pasos">
+      <li id="paso-1" aria-current="step">1. Tu ingreso</li>
+      <li id="paso-2">2. Revisa y paga</li>
+      <li id="paso-3">3. Confirmación</li>
+    </ol>
+
+    <div id="mensaje-form" class="mensaje" role="alert"></div>
+
+    <!-- Paso 1 -->
+    <section id="seccion-1" class="panel" aria-labelledby="t1">
+      <h2 id="t1">Tus datos</h2>
+      <dl class="datos">
+        <dt>Contribuyente</dt><dd id="d-nombre">Cargando…</dd>
+        <dt>CUI</dt><dd id="d-cui"></dd>
+        <dt>NIT</dt><dd id="d-nit"></dd>
+        <dt>Residencia</dt><dd id="d-lugar"></dd>
+      </dl>
+
+      <form id="form-ingreso" novalidate>
+        <div class="campo campo-320">
+          <label for="ingreso">Ingreso mensual (Q)</label>
+          <input id="ingreso" type="number" inputmode="decimal" min="0" step="0.01" aria-describedby="ayuda-ingreso err-ingreso" required>
+          <p class="ayuda" id="ayuda-ingreso">Si tus ingresos varían, escribe el promedio mensual del último año.</p>
+          <p class="error" id="err-ingreso" role="alert"></p>
+        </div>
+
+        <div id="calculo" class="calculo" aria-live="polite" hidden>
+          <div class="fila"><span>Arbitrio</span><span id="c-arbitrio"></span></div>
+          <div class="fila"><span>Multa por pago extemporáneo</span><span id="c-multa"></span></div>
+          <div class="fila total"><span>Total a pagar</span><span id="c-total"></span></div>
+          <p class="nota" id="c-nota"></p>
+        </div>
+
+        <div class="acciones-fila">
+          <button class="boton" id="btn-continuar" type="submit">Continuar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Paso 2 -->
+    <section id="seccion-2" class="panel" aria-labelledby="t2" hidden>
+      <h2 id="t2">Revisa antes de pagar</h2>
+      <dl class="datos">
+        <dt>Contribuyente</dt><dd id="r-nombre"></dd>
+        <dt>CUI</dt><dd id="r-cui"></dd>
+        <dt>Residencia</dt><dd id="r-lugar"></dd>
+        <dt>Ingreso mensual</dt><dd id="r-ingreso"></dd>
+        <dt>Arbitrio</dt><dd id="r-arbitrio"></dd>
+        <dt>Multa</dt><dd id="r-multa"></dd>
+        <dt>Total</dt><dd id="r-total"></dd>
+      </dl>
+      <p id="r-aviso"></p>
+      <div class="acciones-fila">
+        <button class="boton secundario" id="btn-volver" type="button">Volver y corregir</button>
+        <button class="boton" id="btn-pagar" type="button">Pagar con tarjeta</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie"><div class="contenedor">Base de Datos I · Universidad Mariano Gálvez de Guatemala, Campus de Huehuetenango</div></footer>
+
+  <script src="js/config.js?v=20261020c"></script>
+  <script src="js/ui.js?v=20261020c"></script>
+  <script src="js/api.js?v=20261020c"></script>
+  <script src="js/formulario-boleto.js?v=20261020c"></script>
+</body>
+</html>

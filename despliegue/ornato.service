@@ -1,0 +1,33 @@
+# Servicio del backend. Copiar a /etc/systemd/system/ornato.service
+[Unit]
+Description=API del Boleto de Ornato
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=ornato
+Group=ornato
+WorkingDirectory=/opt/ornato
+EnvironmentFile=/etc/ornato/ornato.env
+ExecStart=/usr/bin/java -jar /opt/ornato/ornato.jar
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+
+# El servicio solo necesita leer su jar y hablar con PostgreSQL.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/ornato
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=512M
+
+StandardOutput=append:/var/log/ornato/ornato.log
+StandardError=append:/var/log/ornato/ornato.log
+
+[Install]
+WantedBy=multi-user.target

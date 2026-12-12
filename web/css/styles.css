@@ -1,0 +1,311 @@
+/* =====================================================================
+   Boleto de Ornato · estilos compartidos
+
+   La paleta viene de los tintes del altiplano: anil, grana cochinilla,
+   marigold y jade. El unico adorno del sitio es una banda tejida de
+   rombos, y aparece solo donde empieza un documento: bajo el encabezado,
+   arriba de la vista previa del boleto y en los bordes del comprobante.
+   ===================================================================== */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Anil: del tinte con que se tine el algodon */
+  --anil-950: #0e1b33;
+  --anil-800: #1c3561;
+  --anil-600: #2e5496;
+  --anil-100: #dce4f2;
+  --anil-050: #eef2f9;
+
+  --papel: #ffffff;
+  --tinta: #14203a;
+  --tinta-suave: #596684;
+  --linea: #ccd6e8;
+
+  --ambar: #e8a317;          /* marigold: el adorno y las cifras */
+  --ambar-texto: #8a5e00;    /* la misma familia, legible sobre blanco */
+  --grana: #a52b40;          /* cochinilla: anulado y errores */
+  --grana-050: #fbecee;
+  --jade: #11705c;           /* vigente y confirmaciones */
+  --jade-050: #e4f1ee;
+
+  --radio: 10px;
+  --radio-chico: 6px;
+  --sombra: 0 1px 2px rgba(14, 27, 51, .06), 0 8px 24px -16px rgba(14, 27, 51, .25);
+
+  /* Banda tejida de rombos. Es el adorno del sitio: se usa poco. */
+  --tejido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='8' viewBox='0 0 32 8'%3E%3Crect width='32' height='8' fill='%230e1b33'/%3E%3Cpath d='M8 0l4 4-4 4-4-4z' fill='%23e8a317'/%3E%3Cpath d='M24 0l4 4-4 4-4-4z' fill='%232e5496'/%3E%3Cpath d='M16 2l2 2-2 2-2-2z' fill='%23e8a317' opacity='.55'/%3E%3Cpath d='M0 2l2 2-2 2z M32 2l-2 2 2 2z' fill='%232e5496'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Archivo", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--anil-050);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; }
+
+/* Los titulos usan la version ancha de la misma familia: se lee como
+   rotulo de edificio municipal sin cambiar de tipografia. */
+h1, h2, h3, legend, .marca {
+  font-stretch: 118%;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -.012em;
+  margin: 0 0 .5rem;
+}
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 2.9rem); }
+h2 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.6rem); }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 1rem; max-width: 66ch; }
+
+a { color: var(--anil-600); text-underline-offset: 3px; }
+a:hover { color: var(--anil-950); }
+
+:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; border-radius: 3px; }
+
+.contenedor { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+[hidden] { display: none !important; }
+
+/* ---------- Encabezado ---------- */
+.aviso-academico {
+  background: var(--anil-950); color: #c8d4ec;
+  font-size: .8125rem; text-align: center; padding: .4rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.barra { background: var(--anil-950); color: #fff; }
+.barra .contenedor {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-block: .9rem; flex-wrap: wrap;
+}
+.marca { font-size: 1.2rem; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: .55rem; }
+.marca::before {
+  content: ""; width: 14px; height: 14px; flex: none;
+  background: var(--ambar); transform: rotate(45deg);
+}
+.barra nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.barra nav a { color: #c3d0e8; text-decoration: none; font-size: .95rem; padding: .2rem 0; border-bottom: 2px solid transparent; }
+.barra nav a:hover { color: #fff; border-bottom-color: var(--ambar); }
+.barra nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--ambar); }
+
+/* La banda tejida cierra el encabezado */
+.barra::after { content: ""; display: block; height: 8px; background: var(--tejido) repeat-x; }
+
+.aviso-sin-js {
+  margin: 0; padding: .75rem 1rem; background: #fff3d6; color: #6b4e00;
+  border-bottom: 1px solid #e3c87c; text-align: center; font-size: .95rem;
+}
+
+/* ---------- Portada ---------- */
+.hero {
+  background: var(--anil-950);
+  color: #fff;
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  /* rombos grandes, apenas visibles, del mismo motivo que la banda */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 0l60 60-60 60L0 60z' fill='none' stroke='%232e5496' stroke-width='1.2' opacity='.5'/%3E%3Cpath d='M60 30l30 30-30 30-30-30z' fill='none' stroke='%232e5496' stroke-width='1' opacity='.35'/%3E%3C/svg%3E");
+  background-position: right -30px top -40px;
+}
+.hero h1 { color: #fff; max-width: 14ch; }
+.hero p { color: #c8d4ec; max-width: 52ch; font-size: 1.1rem; }
+.hero .acciones-fila { margin-top: 1.75rem; }
+.hero-nota { font-size: .95rem; }
+.hero-nota a { color: var(--ambar); }
+.hero-nota a:hover { color: #f7c24a; }
+
+.seccion-tarifas { padding-block: clamp(2.5rem, 5vw, 4rem); }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; line-height: 1.2;
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: .65rem 1.5rem; border-radius: var(--radio-chico);
+  border: 2px solid var(--anil-800); background: var(--anil-800);
+  color: #fff; text-decoration: none; text-align: center;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease,
+              transform .18s ease, box-shadow .18s ease;
+}
+.boton:hover {
+  background: var(--anil-950); border-color: var(--anil-950); color: #fff;
+  transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(14, 27, 51, .6);
+}
+.boton:active { transform: translateY(0); box-shadow: none; }
+.boton:disabled { opacity: .55; cursor: progress; }
+.boton:disabled:hover { transform: none; box-shadow: none; }
+.boton.bloque { display: flex; width: 100%; }
+/* Un boton que cae justo despues de un campo, un calculo o un mensaje nunca queda pegado */
+.campo + .boton, .calculo + .boton, .mensaje + .boton { margin-top: 1.5rem; }
+.boton.secundario { background: transparent; color: var(--anil-800); }
+.boton.secundario:hover { background: var(--anil-100); color: var(--anil-950); }
+.hero .boton { border-color: var(--ambar); background: var(--ambar); color: var(--anil-950); }
+.hero .boton:hover { background: #f7b62e; border-color: #f7b62e; color: var(--anil-950); }
+.hero .boton.secundario { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .5); }
+.hero .boton.secundario:hover { background: rgba(255, 255, 255, .12); border-color: #fff; color: #fff; }
+.boton.chico { padding: .34rem .85rem; font-size: .9rem; border-width: 1.5px; min-height: 0; }
+.boton.peligro { background: var(--grana); border-color: var(--grana); }
+.boton.peligro:hover { background: #87202f; border-color: #87202f; }
+
+/* ---------- Formularios ---------- */
+fieldset { border: 0; padding: 0; margin: 0 0 1.9rem; min-width: 0; }
+legend { font-size: 1.15rem; padding: 0; margin-bottom: .9rem; }
+.rejilla { display: grid; gap: 1.1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rejilla .ancho { grid-column: 1 / -1; }
+.campo { display: flex; flex-direction: column; }
+.campo label { font-weight: 600; margin-bottom: .4rem; font-size: .95rem; line-height: 1.3; }
+.campo .ayuda { font-size: .85rem; color: var(--tinta-suave); margin: .4rem 0 0; }
+.campo input, .campo select, textarea {
+  font: inherit; padding: .68rem .8rem; border: 1.5px solid var(--linea);
+  border-radius: var(--radio-chico); background: #fff; color: var(--tinta); width: 100%;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+/* Formulario corto: los campos van en pila con el mismo espacio entre ellos */
+.form-pila { display: flex; flex-direction: column; gap: 1.1rem; }
+.campo input:hover, .campo select:hover { border-color: var(--anil-600); }
+.campo input:focus, .campo select:focus, textarea:focus { border-color: var(--anil-600); }
+.campo input.invalido, .campo select.invalido, textarea.invalido {
+  border-color: var(--grana); background: var(--grana-050);
+}
+.campo select:disabled { background: #eceff5; color: #8390ab; }
+.error { color: var(--grana); font-size: .875rem; margin: .3rem 0 0; font-weight: 500; }
+.error:empty { display: none; }
+
+.mensaje { padding: .85rem 1.1rem; border-radius: var(--radio-chico); margin-bottom: 1.25rem; border-left: 4px solid; }
+.mensaje:empty { display: none; }
+.mensaje.error-general { background: var(--grana-050); color: #7e2031; border-color: var(--grana); }
+.mensaje.exito { background: var(--jade-050); color: #0b4e3f; border-color: var(--jade); }
+
+/* ---------- Hojas de contenido ---------- */
+.panel {
+  background: var(--papel); border: 1px solid var(--linea);
+  border-radius: var(--radio); padding: 1.75rem; box-shadow: var(--sombra);
+}
+
+/* ---------- Tabla de tarifas ---------- */
+table.tarifas {
+  border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden;
+  box-shadow: var(--sombra);
+}
+.tarifas caption { text-align: left; font-weight: 600; padding-bottom: .7rem; color: var(--tinta-suave); }
+.tarifas th, .tarifas td { text-align: left; padding: .7rem 1rem; border-bottom: 1px solid var(--anil-050); }
+.tarifas tbody tr:last-child td { border-bottom: 0; }
+.tarifas thead th { background: var(--anil-950); color: #fff; font-stretch: 112%; font-weight: 600; }
+.tarifas td:nth-child(n+2), .tarifas th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+.tarifas td:nth-child(2) { font-weight: 650; }
+.tarifas tbody tr:hover td { background: var(--anil-050); }
+
+/* ---------- Pie ---------- */
+.pie {
+  color: var(--tinta-suave); font-size: .875rem; padding-block: 1.5rem; margin-top: 3rem;
+  background: #fff; border-top: 1px solid var(--linea);
+}
+.pie::before { content: ""; display: block; height: 8px; background: var(--tejido) repeat-x; margin: -1.5rem 0 1.5rem; }
+
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.separado { margin-top: 1.25rem; }
+/* Barra de botones: siempre separada de lo que tiene arriba y con aire entre botones */
+.acciones-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.5rem; }
+dialog .acciones-fila { justify-content: flex-end; margin-top: 1.5rem; }
+
+/* ---------- Tarjeta de acceso (iniciar sesion) ---------- */
+.acceso { width: min(420px, 100% - 2rem); margin-inline: auto; padding-block: clamp(1.75rem, 6vh, 3.5rem); }
+.tarjeta-acceso {
+  padding: 1.6rem 1.75rem 1.5rem; border-top: 3px solid var(--ambar);
+  box-shadow: 0 1px 2px rgba(14, 27, 51, .06), 0 14px 32px -18px rgba(14, 27, 51, .35);
+  animation: aparece .35s ease-out both;
+}
+.tarjeta-acceso h1 { font-size: clamp(1.5rem, 1.25rem + 1vw, 1.85rem); margin-bottom: 1.25rem; }
+/* en la pila el espacio ya lo da el gap: solo se suma lo que falta hasta 1.5rem */
+.form-pila .acciones-fila { margin-top: .4rem; }
+.pie-form { margin: .15rem 0 0; text-align: center; font-size: .95rem; color: var(--tinta-suave); max-width: none; }
+@keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Efectos del formulario: la tarjeta se levanta un poco mientras se escribe
+   y el campo activo muestra un halo suave (sin quitar el contorno del navegador). */
+.tarjeta-acceso { transition: box-shadow .25s ease; }
+.tarjeta-acceso:focus-within {
+  box-shadow: 0 1px 2px rgba(14, 27, 51, .06), 0 22px 44px -20px rgba(14, 27, 51, .45);
+}
+.campo input:focus, .campo select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(46, 84, 150, .18); }
+
+/* Medidas que antes iban como style="" dentro del HTML (la CSP las bloquea) */
+#resultado { margin-top: 1.25rem; }
+.campo-260 { min-width: 260px; }
+.campo-320 { max-width: 320px; }
+.campo-360 { max-width: 360px; }
+.pagina.estrecha.ancho-760 { width: min(760px, 100% - 2rem); }
+th.col-proporcion { width: 35%; }
+.pagina-inicio { padding-block: 2.5rem; }
+.bloque-hero { margin-bottom: 2.5rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  .rejilla { grid-template-columns: 1fr; }
+  .barra nav { gap: 1rem; }
+  .panel { padding: 1.25rem; }
+  .tarifas th, .tarifas td { padding: .6rem .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.nota-tarifa { margin-top: 1rem; color: var(--tinta-suave); font-size: .95rem; }
+
+/* ---------- Boleto de ejemplo de la portada ---------- */
+.hero-rejilla { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 3rem; align-items: center; }
+.boleto-ejemplo {
+  position: relative; margin: 0; background: #fff; color: var(--tinta);
+  border-radius: var(--radio); padding: 1.75rem 1.5rem 1.25rem; overflow: hidden;
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .6);
+  transform: rotate(-1.2deg);
+}
+.boleto-ejemplo::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
+  background: var(--tejido) repeat-x;
+}
+.boleto-ejemplo .boleto-cab {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .75rem;
+  padding-bottom: .9rem; margin-bottom: 1rem; border-bottom: 2px solid var(--ambar);
+}
+.boleto-ejemplo .boleto-cab strong { font-stretch: 118%; font-weight: 700; font-size: 1.1rem; color: var(--anil-950); }
+.boleto-ejemplo .boleto-cab span { font-size: .9rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.boleto-ejemplo dl { margin: 0; display: grid; gap: .7rem; }
+.boleto-ejemplo dt { font-size: .75rem; color: var(--tinta-suave); }
+.boleto-ejemplo dd { margin: 0; font-weight: 600; font-size: .95rem; }
+.boleto-ejemplo .cui-enmascarado { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.boleto-ejemplo .boleto-total {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-top: 1.25rem; padding-top: .9rem; border-top: 2px dashed var(--linea);
+}
+.boleto-ejemplo .boleto-total span { color: var(--tinta-suave); font-size: .85rem; }
+.boleto-ejemplo .boleto-total strong {
+  font-stretch: 118%; font-weight: 700; font-size: 1.7rem;
+  color: var(--anil-950); font-variant-numeric: tabular-nums;
+}
+.boleto-ejemplo figcaption { margin-top: 1rem; font-size: .78rem; color: var(--tinta-suave); }
+
+@media (max-width: 900px) {
+  .hero-rejilla { grid-template-columns: 1fr; gap: 2.25rem; }
+  .boleto-ejemplo { transform: none; max-width: 380px; }
+}
+
+
+/* Espacio de los botones que quedan debajo de tablas, textos y documentos */
+.separado { margin-top: 1.75rem; }
+.tabla-wrap + .acciones-fila,
+.panel > .acciones-fila:last-child { margin-top: 1.75rem; }
+p + .boton, h2 + .boton, .panel > .boton { margin-top: 1.25rem; }

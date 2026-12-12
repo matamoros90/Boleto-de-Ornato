@@ -1,0 +1,17 @@
+*.env
+ornato.env
+.env*
+*.pem
+*.key
+target/
+out/
+*.jar
+*.class
+*.log
+*.dump
+*.sql.gz
+*.tgz
+__pycache__/
+.DS_Store
+.claude/
+.vscode/

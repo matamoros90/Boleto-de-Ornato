@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis boletos · Boleto de Ornato</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261020c">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=20261020c">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261020c">
+  <link rel="stylesheet" href="css/styles.css?v=20261020c">
+  <link rel="stylesheet" href="css/boleto-form.css?v=20261020c">
+  <link rel="stylesheet" href="css/paginas.css?v=20261020c">
+</head>
+<body>
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript activado para calcular el arbitrio y mostrar tus boletos. Actívalo en tu navegador y vuelve a cargarla.</p>
+  </noscript>
+  <div class="aviso-academico">Proyecto académico, Municipalidad Demo. Sin validez oficial.</div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="index.html">Boleto de Ornato</a>
+      <nav aria-label="Principal"><a href="mis-boletos.html">Mis boletos</a> <a href="login.html" id="salir">Cerrar sesión</a></nav>
+    </div>
+  </header>
+  <main class="pagina ancha">
+    <h1>Mis boletos</h1>
+    <div id="mensaje-form" class="mensaje" role="alert"></div>
+
+    <div class="mis-datos-rejilla">
+      <!-- Izquierda: quién es la persona y los datos que puede corregir -->
+      <aside class="panel perfil" aria-labelledby="t-perfil">
+        <h2 id="t-perfil">Mis datos</h2>
+        <dl class="datos">
+          <dt>Nombre</dt><dd id="p-nombre">Cargando…</dd>
+          <dt>CUI</dt><dd id="p-cui"></dd>
+          <dt>Nacimiento</dt><dd id="p-nacimiento"></dd>
+          <dt>Residencia</dt><dd id="p-lugar"></dd>
+        </dl>
+
+        <form id="form-perfil" class="form-pila" novalidate>
+          <h3>Datos de contacto</h3>
+          <div class="campo">
+            <label for="direccion">Dirección</label>
+            <textarea id="direccion" rows="2" maxlength="250" autocomplete="street-address" aria-describedby="err-direccion" required></textarea>
+            <p class="error" id="err-direccion" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono (opcional)</label>
+            <input id="telefono" type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-national" aria-describedby="ayuda-telefono err-telefono">
+            <p class="ayuda" id="ayuda-telefono">8 dígitos, sin guion. Déjalo vacío para quitarlo.</p>
+            <p class="error" id="err-telefono" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="nit">NIT (opcional)</label>
+            <input id="nit" type="text" maxlength="15" autocomplete="off" aria-describedby="ayuda-nit err-nit">
+            <p class="ayuda" id="ayuda-nit">Si lo dejas vacío, se usa CF.</p>
+            <p class="error" id="err-nit" role="alert"></p>
+          </div>
+          <div id="mensaje-perfil" class="mensaje" role="status"></div>
+          <div class="acciones-fila">
+            <button class="boton" id="btn-guardar-perfil" type="submit">Guardar cambios</button>
+          </div>
+        </form>
+      </aside>
+
+      <!-- Derecha: los boletos -->
+      <section class="panel" aria-labelledby="t">
+        <h2 id="t">Tus boletos emitidos</h2>
+        <div id="vacio" hidden>
+          <p>Aún no tienes boletos. Cuando emitas uno aparecerá aquí.</p>
+        </div>
+        <div id="tabla-wrap" class="tabla-wrap" hidden>
+          <table class="datos-tabla">
+            <thead><tr><th>Año</th><th>Código</th><th class="num">Total</th><th>Estado</th><th>Comprobante</th><th>Acción</th></tr></thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+        <div class="acciones-fila"><a class="boton" href="formulario-boleto.html">Emitir boleto de ornato</a></div>
+      </section>
+    </div>
+
+    <dialog id="dlg" aria-labelledby="dlg-t">
+      <form id="form-anular" novalidate>
+        <h2 id="dlg-t">Solicitar anulación</h2>
+        <p id="dlg-texto"></p>
+        <div class="campo">
+          <label for="motivo">¿Por qué quieres anularlo?</label>
+          <textarea id="motivo" rows="3" maxlength="200" aria-describedby="err-motivo"></textarea>
+          <p class="error" id="err-motivo" role="alert"></p>
+        </div>
+        <div class="acciones-fila">
+          <button class="boton secundario" type="button" id="dlg-cancelar">Volver</button>
+          <button class="boton peligro" type="submit" id="dlg-ok">Enviar solicitud</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <footer class="pie"><div class="contenedor">Base de Datos I · Universidad Mariano Gálvez de Guatemala, Campus de Huehuetenango</div></footer>
+  <script src="js/config.js?v=20261020c"></script>
+  <script src="js/ui.js?v=20261020c"></script>
+  <script src="js/validaciones.js?v=20261020c"></script>
+  <script src="js/api.js?v=20261020c"></script>
+  <script src="js/mis-boletos.js?v=20261020c"></script>
+</body>
+</html>

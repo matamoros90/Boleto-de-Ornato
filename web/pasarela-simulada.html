@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pago con tarjeta (simulación) · Boleto de Ornato</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261020c">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=20261020c">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261020c">
+  <link rel="stylesheet" href="css/styles.css?v=20261020c">
+  <link rel="stylesheet" href="css/boleto-form.css?v=20261020c">
+  <link rel="stylesheet" href="css/paginas.css?v=20261020c">
+</head>
+<body>
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript activado para calcular el arbitrio y mostrar tus boletos. Actívalo en tu navegador y vuelve a cargarla.</p>
+  </noscript>
+  <div class="aviso-academico">Proyecto académico, Municipalidad Demo. Sin validez oficial.</div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="index.html">Boleto de Ornato</a>
+      <nav aria-label="Principal"><a href="index.html">Inicio</a> <a href="verificar.html">Verificar boleto</a> <a href="login.html">Iniciar sesión</a> <a href="registro.html">Crear cuenta</a></nav>
+    </div>
+  </header>
+  <main class="pagina estrecha">
+    <div class="banner-simulacion"><strong>Simulación de la pasarela de pago (solo desarrollo).</strong>
+      En el sistema real esta pantalla es el sitio seguro de Recurrente: ahí se escribe la tarjeta, nunca en nuestras páginas.
+      Los datos que escribas aquí no se guardan ni se envían.</div>
+
+    <section class="panel" aria-labelledby="t">
+      <h1 id="t">Pago con tarjeta</h1>
+      <div id="mensaje-form" class="mensaje" role="alert"></div>
+      <p id="monto">Total a pagar: <strong id="total"></strong></p>
+      <form id="form-tarjeta" novalidate autocomplete="off">
+        <div class="rejilla">
+          <div class="campo ancho">
+            <label for="numero">Número de tarjeta</label>
+            <input id="numero" type="text" inputmode="numeric" maxlength="19" autocomplete="off" aria-describedby="err-numero" required>
+            <p class="error" id="err-numero" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="vence">Vencimiento (MM/AA)</label>
+            <input id="vence" type="text" inputmode="numeric" maxlength="5" placeholder="12/29" autocomplete="off" aria-describedby="err-vence" required>
+            <p class="error" id="err-vence" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="cvv">Código de seguridad</label>
+            <input id="cvv" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="err-cvv" required>
+            <p class="error" id="err-cvv" role="alert"></p>
+          </div>
+          <div class="campo ancho">
+            <label for="titular">Nombre en la tarjeta</label>
+            <input id="titular" type="text" maxlength="60" autocomplete="off" aria-describedby="err-titular" required>
+            <p class="error" id="err-titular" role="alert"></p>
+          </div>
+        </div>
+        <p class="tarjetas-prueba">Tarjetas de prueba: <strong>4242 4242 4242 4242</strong> aprueba el pago y <strong>4000 0000 0000 0002</strong> lo rechaza.
+          Usa cualquier fecha futura y cualquier código.</p>
+        <div class="acciones-fila">
+          <a class="boton secundario" href="formulario-boleto.html">Cancelar</a>
+          <button class="boton" id="btn-pagar" type="submit">Pagar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="pie"><div class="contenedor">Base de Datos I · Universidad Mariano Gálvez de Guatemala, Campus de Huehuetenango</div></footer>
+  <script src="js/config.js?v=20261020c"></script>
+  <script src="js/ui.js?v=20261020c"></script>
+  <script src="js/api.js?v=20261020c"></script>
+  <script src="js/pasarela-simulada.js?v=20261020c"></script>
+</body>
+</html>
